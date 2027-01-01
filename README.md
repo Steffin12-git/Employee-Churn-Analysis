@@ -98,9 +98,9 @@ Organizations face high employee turnover, leading to significant business chall
 
 ---
 
-## 📊 Dashboard — Pilot Results (extracted from the dashboard screenshot)
+## 📊 Dashboard — Pilot Results
 
-> The following KPIs and values were read directly from the dashboard screenshot you provided.
+> These values come from the Looker Studio dashboard for the 100 employees in the pilot group.
 
 * **Overall churn (pilot / snapshot):** **7.0%**
 * **Number of departments (visualized):** **10**
@@ -111,15 +111,15 @@ Organizations face high employee turnover, leading to significant business chall
 
 **Where people are leaving (visual insight)**
 
-* The stacked bar chart shows the predicted leavers concentrated in the following departments (highest visible orange segments): **technical**, **support**, **sales**, **product\_mng**, and **management**.
-* Total predicted leavers in the pilot snapshot: **7** (dashboard circle). The dashboard highlights department-level predicted quit segments (orange) stacked on predicted-to-stay (blue).
+* Of the **7** predicted leavers, 2 are in **technical** and 2 in **management**. **Support**, **sales** and **IT** have 1 each.
+* These numbers are small, so they show where to start a conversation and not a department trend.
 
-**Screenshot used for dashboard preview:**
+**Dashboard:**
 ![Employee Churn Dashboard](Dashboard%20picture/Employee_Churn_Report-1.png)
 
 ---
 
-## 📈 Key Insights (from Notebook & Plots — updated with numeric values extracted from the Feature Importance plot)
+## 📈 Key Insights
 
 * **Most important feature (by importance score):** `satisfaction_level` — **\~0.304** (≈ **30.4%**)
 * **Other top features:**
@@ -132,7 +132,7 @@ Organizations face high employee turnover, leading to significant business chall
 
 > **Interpretation:** Job satisfaction dominates model importance (≈30% contribution in this model). Tenure, number of projects and monthly hours are the next most predictive features. Work accident and salary dummies have minimal direct importance in the trained RandomForest model.
 
-**Feature Importance plot (used to extract values):**
+**Feature Importance plot:**
 ![Feature Importance](plots/Feature%20importance.png)
 
 ---
@@ -146,7 +146,7 @@ Organizations face high employee turnover, leading to significant business chall
 | **Random Forest**   | **0.98** | **0.99**  | **0.95** | **0.97** ✅   |
 | XGBoost             | 0.98     | 0.98      | 0.95     | 0.96         |
 
-👉 **Best Model:** **Random Forest (F1 = 0.85)** — highlighted because it balances **precision + recall**, reducing false predictions.
+👉 **Best Model:** **Random Forest (F1 = 0.97)**, with the best balance of **precision and recall** among the models compared.
 
 ---
 
@@ -166,28 +166,30 @@ RandomForestClassifier(
 
 ### 🔹 Why Random Forest?
 
-* Achieved **highest F1-score (0.85)** → best balance between precision & recall.
+* Achieved the **highest F1-score (0.97)** → best balance between precision & recall.
 * More **robust** than Logistic Regression or Decision Tree (less overfitting).
 * Handles **non-linear relationships** and complex employee churn patterns better.
 * Stable performance across multiple validation folds.
 
-✅ **Business takeaway:** Random Forest gives the **most reliable prediction** of employee churn, helping HR prioritize retention strategies.
+✅ **Business takeaway:** Random Forest performed best in this comparison and can help HR decide who to talk to first.
+
+> ⚠️ **Known limitation:** When the employee ID is ignored, 3,008 of the 15,004 rows repeat an earlier row. The same record can be in both the training and the test data, so these scores may be optimistic. The next step is to remove the repeats and test again.
 
 
 ---
 
 ## 🤖 Selected Model: Random Forest — performance (from ROC plot)
 
-The ROC plot in your notebook / visualization shows excellent discrimination:
+The ROC plot from the notebook shows:
 
 * **ROC AUC (class 0):** **0.99**
 * **ROC AUC (class 1):** **0.99**
 * **Micro-average ROC AUC:** **1.00**
 * **Macro-average ROC AUC:** **0.99**
 
-> **Model performance summary:** The Random Forest model shows near-perfect separation on the ROC metric (AUC ≈ 0.99). This indicates strong discriminatory power for the pilot/test set — but follow-up checks for **data leakage**, **class imbalance**, and **out-of-sample validation** are recommended before trusting production predictions.
+> **Model performance summary:** AUC is about 0.99 on the test set. Because of the repeated rows described above, check for **data leakage** and test on new data before using the model for real decisions.
 
-**ROC plot used:**
+**ROC plot:**
 ![ROC Curve](plots/Roc%20curve%20of%20random%20forest%20classifiers.png)
 
 ---
@@ -208,7 +210,7 @@ The ROC plot in your notebook / visualization shows excellent discrimination:
 
 4. **Immediate HR Actions for Pilot**
 
-   * Use the model’s employee-level scores to proactively reach out (stay interviews) for the **7 predicted leavers** in the pilot snapshot. Target the technical/support/sales teams first (where the dashboard shows most orange segments).
+   * Use the model’s employee-level scores to proactively reach out (stay interviews) for the **7 predicted leavers** in the pilot group.
 
 ---
 
@@ -217,7 +219,7 @@ The ROC plot in your notebook / visualization shows excellent discrimination:
 * **tbl\_hr\_data.csv** → Historical HR dataset.
 * **tbl\_new\_employees.csv** → New employees for prediction.
 * **Pilot\_Analysis\_Employee\_Churn.ipynb** → Google Colab notebook with preprocessing, model building, and predictions.
-* **Plot / Dashboard images (used in README):**
+* **Plot / Dashboard images:**
 
   * `plots/Feature importance.png`
   * `plots/Roc curve of random forest classifiers.png`
